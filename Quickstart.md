@@ -81,7 +81,7 @@ The following command for example initiate a tpcc database (--create=true --load
 
 Since data loading can be a lengthy process, one would first create a and populate a database which can be reused for multiple experiments:
 
-pre>./oltpbenchmark -b tpcc -c config/sample_tpcc_config.xml --create=true --load=true</pre>
+<pre>./oltpbenchmark -b tpcc -c config/sample_tpcc_config.xml --create=true --load=true</pre>
 
 Then running an experiment could be simply done with the following command on a fresh or used database.
 
