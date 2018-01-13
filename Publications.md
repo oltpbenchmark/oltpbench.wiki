@@ -6,4 +6,5 @@ In this page we list papers that have used the oltpbenchmark framework (or some 
  * Andrew Pavlo, Evan P. C. Jones, and Stanley Zdonik, "On Predictive Modeling for Optimizing Transaction Execution in Parallel OLTP Systems," Proc. VLDB Endow., vol. 5, pp. 85-96, 2011
  * Aubrey L. Tatarowicz, Carlo Curino, Evan P. C. Jones Sam Madden, Lookup Tables: Fine-Grained Partitioning for Distributed Databases,  ICDE 2012 
  * Andrew Pavlo, Carlo Curino, Stan Zdonik, Skew-Aware Automatic Database Partitioning in Shared-Nothing, Parallel OLTP Systems, SIGMOD 2012
- 
+
+Latest citation from [Google Scholar](https://scholar.google.com/scholar?cites=14659645909114228971&as_sdt=2005&sciodt=0,5&hl=en)
