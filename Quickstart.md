@@ -3,13 +3,13 @@ OLTP-Benchmark is a modular, extensible and configurable OLTP benchmarking tool.
 # Getting OLTP-Benchmark from GitHub
 First of all, obtain the source code from the [repository](https://github.com/oltpbenchmark/oltpbench).
 
-<pre>
+````bash
 git clone https://github.com/oltpbenchmark/oltpbench.git
-</pre>
+````
 
 The next step is to compile OLTP-Benchmark; we provide an Apache Ant script to automatically build the system from the source code:
 
-<pre>
+````text
 $ ant
 Buildfile: /Users/Djellel/repositories/boltp/build.xml
 build:
@@ -24,19 +24,22 @@ build:
     [copy] Copying 8 files to /Users/Djellel/repositories/oltpbenchmark/build
 BUILD SUCCESSFUL
 Total time: 3 seconds
-</pre>
+````
 
 # Preparing the Database
 
 If you start from scratch, you should create an empty database (e.g., for TPC-C you can create a db named <b>tpcc</b>) and provide login credential to the benchmark, by modifying  <b>the workload descriptor file</b>. The ./config directory provides several examples, we now use the sample_tpcc_config.xml. You should edit the following portion:
 
-<pre>
-   &lt;dbtype&gt;mysql&lt;/dbtype&gt;
-   &lt;driver&gt;com.mysql.jdbc.Driver&lt;/driver&gt;
-   &lt;DBUrl&gt;jdbc:mysql://127.0.0.1:3306/tpcc&lt;/DBUrl&gt;
-   &lt;username&gt;user&lt;/username&gt;
-   &lt;password&gt;password&lt;/password&gt;
-</pre>
+````xml
+<!-- config/sample_tpcc_config.xml -->
+    <!-- Connection details -->
+    <dbtype>mysql</dbtype>
+    <driver>com.mysql.jdbc.Driver</driver>
+    <DBUrl>jdbc:mysql://localhost:3306/tpcc</DBUrl>
+    <username>root</username>
+    <password>mysecretpassword</password>
+    <isolation>TRANSACTION_SERIALIZABLE</isolation>
+````
 
 This example is for a locally (127.0.0.1) mysql answering on port 3306. Once you tested that the machine on which you run the benchmark can communicate to the DBMS using this credentials you can proceed to the next step.
 
@@ -94,52 +97,60 @@ When running a multi-phase experiment with varying a workload, one should provid
 The transactions are listed in the benchmark specific section &lt;transactiontypes&gt;. The order in which the transactions are declared is the same as their respective weights.
 
 ### Example
-The following is an example of a TPCC configuration file:
+The following is an example of a TPCC configuration file [config/sample_tpcc_config.xml](https://github.com/oltpbenchmark/oltpbench/blob/master/config/sample_tpcc_config.xml):
 
-<pre>
-&lt;?xml version="1.0"?&gt;
-&lt;parameters&gt;
-   &lt;dbtype&gt;mysql&lt;/dbtype&gt;
-   &lt;driver&gt;com.mysql.jdbc.Driver&lt;/driver&gt;
-   &lt;DBUrl&gt;jdbc:mysql://server:3306/ycsb&lt;/DBUrl&gt;
-   &lt;username&gt;user&lt;/username&gt;
-   &lt;password&gt;password&lt;/password&gt;
-   &lt;isolation&gt;TRANSACTION_SERIALIZABLE&lt;/isolation&gt;
-   &lt;scalefactor&gt;32&lt;/scalefactor&gt;
-   &lt;terminals&gt;200&lt;/terminals&gt;
-   &lt;works&gt;
-      &lt;work&gt;
-         &lt;time&gt;300&lt;/time&gt;
-         &lt;rate&gt;10000&lt;/rate&gt;
-         &lt;weights&gt;45,43,4,4,4&lt;/weights&gt;
-      &lt;/work&gt;
-   &lt;works&gt;
-   &lt;transactiontypes&gt;
-    &lt;transactiontype&gt;
-        &lt;name&gt;NewOrder&lt;/name&gt;
-    &lt;/transactiontype&gt;
-    &lt;transactiontype&gt;
-        &lt;name&gt;Payment&lt;/name&gt;
-    &lt;/transactiontype&gt;
-    &lt;transactiontype&gt;
-        &lt;name&gt;OrderStatus&lt;/name&gt;
-    &lt;/transactiontype&gt;
-    &lt;transactiontype&gt;
-        &lt;name&gt;Delivery&lt;/name&gt;
-    &lt;/transactiontype&gt;
-    &lt;transactiontype&gt;
-        &lt;name&gt;StockLevel&lt;/name&gt;
-    &lt;/transactiontype&gt;
-      &lt;/transactiontypes&gt; 
-&lt;/parameters&gt;
-</pre>
+````xml
+<?xml version="1.0"?>
+<parameters>
+	
+    <!-- Connection details -->
+    <dbtype>mysql</dbtype>
+    <driver>com.mysql.jdbc.Driver</driver>
+    <DBUrl>jdbc:mysql://localhost:3306/tpcc</DBUrl>
+    <username>root</username>
+    <password></password>
+    <isolation>TRANSACTION_SERIALIZABLE</isolation>
+    
+    <!-- Scale factor is the number of warehouses in TPCC -->
+    <scalefactor>2</scalefactor>
+    
+    <!-- The workload -->
+    <terminals>2</terminals>
+    <works>
+        <work>
+          <time>60</time>
+          <rate>10000</rate>
+          <weights>45,43,4,4,4</weights>
+        </work>
+    </works>
+	
+	<!-- TPCC specific -->  
+   	<transactiontypes>
+    	<transactiontype>
+    		<name>NewOrder</name>
+    	</transactiontype>
+    	<transactiontype>
+    		<name>Payment</name>
+    	</transactiontype>
+    	<transactiontype>
+    		<name>OrderStatus</name>
+    	</transactiontype>
+    	<transactiontype>
+    		<name>Delivery</name>
+    	</transactiontype>
+    	<transactiontype>
+    		<name>StockLevel</name>
+    	</transactiontype>
+   	</transactiontypes>	
+</parameters>
+````
 
 ## Output
 The raw output is a listing of start time (in java microseconds) and duration (micro seconds) for each transaction type.
 
 ### Example
 
-<pre>
+````csv
 transaction type (index in config file), start time (microseconds),latency (microseconds)
 3,1323686190.045091,8677
 4,1323686190.050116,6800
@@ -148,15 +159,15 @@ transaction type (index in config file), start time (microseconds),latency (micr
 4,1323686190.065246,2476
 4,1323686190.070348,1834
 4,1323686190.075342,1904
-</pre>
+````
 
 To obtain transaction per second (TPs), you can aggregate the results into windows using the -s 1 option. The throughput and different latency measures in milliseconds are reported:
 
-<pre>
+````csv
 time (seconds),throughput (requests/s),average,min,25th,median,75th,90th,95th,99th,max
 0,200.200,1.183,0.585,0.945,1.090,1.266,1.516,1.715,2.316,12.656
 5,199.800,0.994,0.575,0.831,0.964,1.071,1.209,1.424,2.223,2.657
 10,200.000,0.984,0.550,0.796,0.909,1.029,1.191,1.357,2.024,35.835
-</pre>
+````
 
 Using the -o file option one can dump the output into *.res and *.raw files.
