@@ -1,30 +1,28 @@
-OLTP-Benchmark is a modular, extensible and configurable OLTP benchmarking tool. The following is a quick guide to get you started with synthetic data and sample workload mixes. 
+OLTP-Bench is a modular, extensible and configurable database benchmarking tool. The following is a quick guide to get you started with synthetic data and sample workload mixes. 
 
-# Getting OLTP-Benchmark from GitHub
-First of all, obtain the source code from the [repository](https://github.com/oltpbenchmark/oltpbench).
+# Environment Setup
+1. You need to first install Java (v1.7 or newer) and [Apache Ant](https://ant.apache.org/).
 
-````bash
-git clone https://github.com/oltpbenchmark/oltpbench.git
-````
+2. Then download the source code from the [repository](https://github.com/oltpbenchmark/oltpbench).
+    ```bash
+    git clone https://github.com/oltpbenchmark/oltpbench.git
+    ```
 
-The next step is to compile OLTP-Benchmark; we provide an Apache Ant script to automatically build the system from the source code:
+3. You then need to install [Apache Ivy](https://ant.apache.org/ivy/). We use Ivy to download all of the dependencies for the project. OLTP-Bench includes a helper command to install this in your home directory (in `$HOME/.ant/lib`):
+    ```bash 
+    ant bootstrap
+    ```
 
-````text
-$ ant
-Buildfile: /Users/Djellel/repositories/boltp/build.xml
-build:
-    [echo] benchmark: /Users/Djellel/repositories/oltpbenchmark/build.xml
-   [mkdir] Created dir: /Users/Djellel/repositories/oltpbenchmark/build/META-INF
-    [copy] Copying 1 file to /Users/Djellel/repositories/oltpbenchmark/build/META-INF
-   [javac] Compiling 150 source files to /Users/Djellel/repositories/oltpbenchmark/build
-   [javac] Note: Some input files use or override a deprecated API.
-   [javac] Note: Recompile with -Xlint:deprecation for details.
-   [javac] Note: Some input files use unchecked or unsafe operations.
-   [javac] Note: Recompile with -Xlint:unchecked for details.
-    [copy] Copying 8 files to /Users/Djellel/repositories/oltpbenchmark/build
-BUILD SUCCESSFUL
-Total time: 3 seconds
-````
+4. You can the download all of the dependencies with this command:
+    ```bash
+    ant resolve
+    ```
+
+5. You are now ready to compile the project:
+
+    ```bash
+    ant build
+    ```
 
 # Preparing the Database
 
